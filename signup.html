@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf2fc">
+  <title>Sign Up | Sree Ragu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-v2-page">
+  <main class="auth-v2-center">
+    <section class="auth-v2-card" aria-labelledby="signup-title">
+      <div class="auth-v2-brand">
+        <a href="index.html" aria-label="Sree Ragu home intro">
+          <img src="assets/SRClogo.png" alt="Sree Ragu Contracts and Consultancy AST Private Limited">
+        </a>
+      </div>
+
+      <h1 id="signup-title" class="auth-v2-title">Create Account</h1>
+
+      <nav class="auth-v2-tabs" aria-label="Authentication mode">
+        <a class="auth-v2-tab" href="login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          <span>Sign In</span>
+        </a>
+        <a class="auth-v2-tab is-active" href="signup.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <line x1="20" y1="8" x2="20" y2="14"/>
+            <line x1="23" y1="11" x2="17" y2="11"/>
+          </svg>
+          <span>Sign Up</span>
+        </a>
+      </nav>
+
+      <form class="auth-v2-form" data-auth-form data-auth-mode="signup" novalidate>
+        <div class="auth-v2-field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="auth-v2-field">
+          <label for="identifier">Email or Mobile Number</label>
+          <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="Email or Mobile number" required>
+        </div>
+
+        <div class="auth-v2-field">
+          <label for="password">Password</label>
+          <div class="auth-v2-password">
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create password (min. 8 characters)" required minlength="8">
+            <button type="button" class="auth-v2-eye" aria-label="Show password" data-toggle-password>
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.74 21.74 0 0 1-3.17 4.35"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="auth-v2-message" data-form-message aria-live="polite"></p>
+
+        <button class="auth-v2-submit" type="submit">
+          <span>Create Account</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="auth-v2-divider" aria-hidden="true"></div>
+
+      <p class="auth-v2-footer">
+        Already have an account? <a href="login.html">Sign In</a>
+      </p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
