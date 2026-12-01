@@ -22,7 +22,7 @@ const exitDelay = reducedMotion ? 260 : 5400;
 window.setTimeout(() => navigateToLogin(false), exitDelay);
 
 /* ==========================================================================
-   60fps HiDPI Colorful Real-Estate Architectural Animation Engine
+   60fps HiDPI Realistic Real-Estate Architectural Animation Engine
    ========================================================================== */
 if (canvas) {
   const ctx = canvas.getContext('2d');
@@ -56,27 +56,27 @@ if (canvas) {
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const easeOutBack = (t) => {
-    const c1 = 1.35;
+    const c1 = 1.15;
     const c3 = c1 + 1;
     return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
   };
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-  // Rich, colorful modern real estate buildings (desktop vs compact mobile layouts)
+  // Realistic luxury real-estate buildings (natural stone, sky-glass, concrete & timber)
   const desktopBuildings = [
-    { nx: 0.06, w: 0.084, h: 0.28, delay: 0.20, style: 'tower',   top: '#e07a5f', bot: '#b84b39', side: '#8f3628', trim: '#ffd6a5', cols: 3, rows: 7 },
-    { nx: 0.16, w: 0.095, h: 0.40, delay: 0.46, style: 'stepped', top: '#20a8b2', bot: '#0f6e78', side: '#0b4f57', trim: '#a5f3fc', cols: 4, rows: 10 },
-    { nx: 0.27, w: 0.088, h: 0.23, delay: 0.72, style: 'modern',  top: '#f4a261', bot: '#c9742e', side: '#9a531b', trim: '#fef3c7', cols: 3, rows: 5 },
-    { nx: 0.65, w: 0.090, h: 0.25, delay: 0.98, style: 'modern',  top: '#10b981', bot: '#047857', side: '#065f46', trim: '#a7f3d0', cols: 3, rows: 6 },
-    { nx: 0.75, w: 0.098, h: 0.41, delay: 1.24, style: 'angled',  top: '#2563eb', bot: '#1e3a8a', side: '#172554', trim: '#bfdbfe', cols: 4, rows: 11 },
-    { nx: 0.86, w: 0.086, h: 0.30, delay: 1.50, style: 'tower',   top: '#7c3aed', bot: '#4c1d95', side: '#3b0764', trim: '#ddd6fe', cols: 3, rows: 8 }
+    { nx: 0.055, w: 0.088, h: 0.28, delay: 0.20, type: 'limestone', top: '#ece4d9', bot: '#d4c6b5', side: '#b3a18d', frame: '#786858', cols: 3, rows: 6, balconies: true },
+    { nx: 0.158, w: 0.098, h: 0.41, delay: 0.46, type: 'glass',     top: '#5282a1', bot: '#234763', side: '#183349', frame: '#a8d0e6', cols: 4, rows: 10, spire: true },
+    { nx: 0.272, w: 0.090, h: 0.24, delay: 0.72, type: 'timber',    top: '#f2f4f7', bot: '#d9e0e8', side: '#b8c3cf', frame: '#b47b4a', cols: 3, rows: 5, balconies: true },
+    { nx: 0.642, w: 0.092, h: 0.26, delay: 0.98, type: 'botanical', top: '#eae5dd', bot: '#cfc7bc', side: '#b0a79b', frame: '#52796f', cols: 3, rows: 6, balconies: true, green: true },
+    { nx: 0.748, w: 0.100, h: 0.43, delay: 1.24, type: 'landmark',  top: '#3e7894', bot: '#1a425a', side: '#112d40', frame: '#9bd3e4', cols: 4, rows: 11, spire: true },
+    { nx: 0.862, w: 0.088, h: 0.31, delay: 1.50, type: 'sandstone', top: '#e4d7c7', bot: '#c7b59f', side: '#a6927b', frame: '#5c5346', cols: 3, rows: 7, balconies: false }
   ];
 
   const mobileBuildings = [
-    { nx: 0.04, w: 0.155, h: 0.24, delay: 0.20, style: 'tower',   top: '#e07a5f', bot: '#b84b39', side: '#8f3628', trim: '#ffd6a5', cols: 2, rows: 6 },
-    { nx: 0.22, w: 0.170, h: 0.34, delay: 0.50, style: 'stepped', top: '#20a8b2', bot: '#0f6e78', side: '#0b4f57', trim: '#a5f3fc', cols: 3, rows: 8 },
-    { nx: 0.62, w: 0.155, h: 0.26, delay: 0.82, style: 'modern',  top: '#10b981', bot: '#047857', side: '#065f46', trim: '#a7f3d0', cols: 2, rows: 6 },
-    { nx: 0.79, w: 0.165, h: 0.36, delay: 1.14, style: 'angled',  top: '#2563eb', bot: '#1e3a8a', side: '#172554', trim: '#bfdbfe', cols: 3, rows: 9 }
+    { nx: 0.035, w: 0.160, h: 0.25, delay: 0.20, type: 'limestone', top: '#ece4d9', bot: '#d4c6b5', side: '#b3a18d', frame: '#786858', cols: 2, rows: 6, balconies: true },
+    { nx: 0.215, w: 0.175, h: 0.36, delay: 0.50, type: 'glass',     top: '#5282a1', bot: '#234763', side: '#183349', frame: '#a8d0e6', cols: 3, rows: 8, spire: true },
+    { nx: 0.615, w: 0.160, h: 0.26, delay: 0.82, type: 'botanical', top: '#eae5dd', bot: '#cfc7bc', side: '#b0a79b', frame: '#52796f', cols: 2, rows: 6, balconies: true, green: true },
+    { nx: 0.795, w: 0.170, h: 0.37, delay: 1.14, type: 'landmark',  top: '#3e7894', bot: '#1a425a', side: '#112d40', frame: '#9bd3e4', cols: 3, rows: 9, spire: true }
   ];
 
   // Layered sunlit clouds drifting across the sky
@@ -88,38 +88,27 @@ if (canvas) {
     { x: 0.92, y: 0.30, s: 1.05, speed: 0.012, alpha: 0.80 }
   ];
 
-  // Animated flying birds (flocking across the open sky with individual wingbeats)
+  // Animated flying birds gliding across the sky
   const birds = [
-    { x0: -0.05, y0: 0.34, speed: 0.085, size: 11, flap: 9.5,  phase: 0.0, bob: 7,  color: '#1e3a6d' },
-    { x0: -0.10, y0: 0.31, speed: 0.088, size: 9.5, flap: 10.2, phase: 1.1, bob: 6,  color: '#254a85' },
-    { x0: -0.13, y0: 0.37, speed: 0.082, size: 9.0, flap: 9.8,  phase: 2.3, bob: 5,  color: '#1e3a6d' },
-    { x0: -0.18, y0: 0.33, speed: 0.086, size: 8.0, flap: 10.6, phase: 3.4, bob: 6,  color: '#335c99' },
-    { x0: 0.18,  y0: 0.25, speed: 0.062, size: 7.5, flap: 11.0, phase: 0.7, bob: 4,  color: '#3b6ea5' },
-    { x0: 0.13,  y0: 0.23, speed: 0.064, size: 6.5, flap: 11.6, phase: 2.0, bob: 4,  color: '#4f82b8' },
-    { x0: 0.36,  y0: 0.39, speed: 0.072, size: 8.5, flap: 9.2,  phase: 4.1, bob: 5,  color: '#1f497d' }
+    { x0: -0.05, y0: 0.34, speed: 0.085, size: 11,  flap: 9.5,  phase: 0.0, bob: 7, color: '#27446b' },
+    { x0: -0.10, y0: 0.31, speed: 0.088, size: 9.5, flap: 10.2, phase: 1.1, bob: 6, color: '#32537d' },
+    { x0: -0.13, y0: 0.37, speed: 0.082, size: 9.0, flap: 9.8,  phase: 2.3, bob: 5, color: '#27446b' },
+    { x0: -0.18, y0: 0.33, speed: 0.086, size: 8.0, flap: 10.6, phase: 3.4, bob: 6, color: '#3f6391' },
+    { x0: 0.18,  y0: 0.25, speed: 0.062, size: 7.5, flap: 11.0, phase: 0.7, bob: 4, color: '#4d73a3' },
+    { x0: 0.13,  y0: 0.23, speed: 0.064, size: 6.5, flap: 11.6, phase: 2.0, bob: 4, color: '#5f85b5' },
+    { x0: 0.36,  y0: 0.39, speed: 0.072, size: 8.5, flap: 9.2,  phase: 4.1, bob: 5, color: '#2b4d78' }
   ];
-
-  const particles = Array.from({ length: 24 }, (_, i) => ({
-    x: (i * 0.043 + 0.03) % 1,
-    y: 0.35 + ((i * 0.17) % 0.58),
-    r: 1.5 + (i % 3) * 0.8,
-    speed: 0.014 + (i % 4) * 0.006,
-    phase: i * 0.7,
-    color: i % 3 === 0 ? 'rgba(32, 168, 178, 0.35)' : i % 3 === 1 ? 'rgba(245, 158, 11, 0.32)' : 'rgba(37, 99, 235, 0.30)'
-  }));
 
   function drawCloud(cx, cy, scale, alpha) {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.scale(scale, scale);
 
-    // Soft sky-blue cloud underside shadow
-    ctx.fillStyle = `rgba(186, 218, 245, ${(alpha * 0.55).toFixed(2)})`;
+    ctx.fillStyle = `rgba(186, 214, 238, ${(alpha * 0.48).toFixed(2)})`;
     ctx.beginPath();
     ctx.ellipse(26, 13, 48, 13, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Bright fluffy sunlit cloud puffs
     ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
     ctx.beginPath();
     ctx.arc(-8, 4, 18, 0, Math.PI * 2);
@@ -146,38 +135,65 @@ if (canvas) {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Graceful curved flapping wings
     ctx.beginPath();
     ctx.moveTo(-s, wingY);
     ctx.quadraticCurveTo(-s * 0.45, -Math.abs(wingY) * 0.45 - s * 0.32, 0, 0);
     ctx.quadraticCurveTo(s * 0.45, -Math.abs(wingY) * 0.45 - s * 0.32, s, wingY);
     ctx.stroke();
+    ctx.restore();
+  }
 
+  // Soft distant atmospheric skyline for photographic depth
+  function drawDistantSkyline(t, groundY, px) {
+    const fade = easeOutCubic(clamp01((t - 0.15) / 1.1));
+    if (fade <= 0) return;
+
+    ctx.save();
+    ctx.globalAlpha = fade * 0.24;
+    ctx.fillStyle = '#9db7d1';
+    const blocks = [
+      [0.01, 0.06, 0.18], [0.11, 0.07, 0.26], [0.22, 0.06, 0.22],
+      [0.34, 0.05, 0.15], [0.58, 0.06, 0.17], [0.69, 0.07, 0.29],
+      [0.81, 0.06, 0.24], [0.91, 0.07, 0.19]
+    ];
+    blocks.forEach(([nx, nw, nh]) => {
+      const bx = W * nx + px * 0.35;
+      const bw = W * nw;
+      const bh = H * nh * fade;
+      ctx.fillRect(bx, groundY - bh, bw, bh);
+    });
     ctx.restore();
   }
 
   function drawBuilding(b, t, groundY, px) {
-    const localT = clamp01((t - b.delay) / 0.78);
+    const localT = clamp01((t - b.delay) / 0.82);
     if (localT <= 0) return;
 
     const isMobile = W < 640;
     const pop = easeOutBack(localT);
-    const bw = isMobile ? Math.max(38, W * b.w) : Math.max(54, W * b.w);
-    const fullH = Math.max(isMobile ? 96 : 118, H * b.h);
+    const bw = isMobile ? Math.max(42, W * b.w) : Math.max(64, W * b.w);
+    const fullH = Math.max(isMobile ? 102 : 126, H * b.h);
     const bh = fullH * pop;
     const x = W * b.nx + px;
     const y = groundY - bh;
-    const depth = Math.min(isMobile ? 10 : 20, bw * 0.18);
+    const depth = Math.min(isMobile ? 11 : 22, bw * 0.2);
+    const isGlassTower = b.type === 'glass' || b.type === 'landmark';
 
     ctx.save();
     ctx.globalAlpha = Math.min(1, localT * 2.2);
 
-    // 2.5D shaded side wall
+    // Soft ground contact shadow
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.10)';
+    ctx.beginPath();
+    ctx.ellipse(x + bw * 0.55, groundY + 2, bw * 0.65, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 1. 2.5D Shaded Perspective Side Wall
     ctx.fillStyle = b.side;
     ctx.beginPath();
-    if (b.style === 'angled') {
-      ctx.moveTo(x + bw, y + 18);
-      ctx.lineTo(x + bw + depth, y + 28);
+    if (b.type === 'landmark') {
+      ctx.moveTo(x + bw, y + 20);
+      ctx.lineTo(x + bw + depth, y + 30);
       ctx.lineTo(x + bw + depth, groundY);
       ctx.lineTo(x + bw, groundY);
     } else {
@@ -189,18 +205,32 @@ if (canvas) {
     ctx.closePath();
     ctx.fill();
 
-    // Main vibrant architectural facade
-    const grad = ctx.createLinearGradient(x, y, x, groundY);
+    // Subtle side-wall floor bands
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.lineWidth = 0.8;
+    const sideFloors = Math.max(4, b.rows);
+    for (let f = 1; f < sideFloors; f++) {
+      const fy = y + (bh * f) / sideFloors;
+      if (fy > y + 22 && fy < groundY - 10) {
+        ctx.beginPath();
+        ctx.moveTo(x + bw + 2, fy);
+        ctx.lineTo(x + bw + depth - 2, fy + 6);
+        ctx.stroke();
+      }
+    }
+
+    // 2. Main Architectural Front Facade
+    const grad = ctx.createLinearGradient(x, y, x + bw * 0.35, groundY);
     grad.addColorStop(0, b.top);
     grad.addColorStop(1, b.bot);
     ctx.fillStyle = grad;
 
     ctx.beginPath();
-    if (b.style === 'angled') {
+    if (b.type === 'landmark') {
       ctx.moveTo(x, groundY);
-      ctx.lineTo(x, y + 22);
-      ctx.lineTo(x + bw * 0.5, y);
-      ctx.lineTo(x + bw, y + 18);
+      ctx.lineTo(x, y + 26);
+      ctx.lineTo(x + bw * 0.48, y);
+      ctx.lineTo(x + bw, y + 20);
       ctx.lineTo(x + bw, groundY);
     } else {
       ctx.rect(x, y, bw, bh);
@@ -208,76 +238,173 @@ if (canvas) {
     ctx.closePath();
     ctx.fill();
 
-    ctx.strokeStyle = b.trim;
-    ctx.lineWidth = 1.2;
+    // Crisp sunlit architectural left edge highlight
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.lineWidth = 1.1;
     ctx.stroke();
 
-    // Stepped crown & blinking beacon
-    if (b.style === 'stepped' && pop > 0.6) {
-      const cw = bw * 0.64;
-      const ch = 22 * pop;
+    // 3. Rooftop Architectural Crown, Penthouse & Spire
+    if (b.type !== 'landmark') {
+      // Crisp parapet cap / cornice
+      ctx.fillStyle = b.frame;
+      ctx.fillRect(x - 2, y - 3, bw + 4, 4);
+    }
+    if (b.spire && pop > 0.65) {
+      const cw = bw * 0.58;
+      const ch = 18 * pop;
       const cx = x + (bw - cw) * 0.5;
-      ctx.fillStyle = b.top;
-      ctx.fillRect(cx, y - ch, cw, ch);
-      ctx.strokeStyle = b.trim;
-      ctx.strokeRect(cx, y - ch, cw, ch);
-
+      const crownY = b.type === 'landmark' ? y + 4 : y - ch;
+      if (b.type !== 'landmark') {
+        ctx.fillStyle = b.side;
+        ctx.fillRect(cx, crownY, cw, ch);
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.45)';
+        ctx.fillRect(cx + 5, crownY + 4, cw - 10, ch - 8);
+      }
+      // Slender brushed-steel architectural spire
+      const spireBaseY = b.type === 'landmark' ? y : crownY;
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(x + bw * 0.5, y - ch);
-      ctx.lineTo(x + bw * 0.5, y - ch - 26 * pop);
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 2.2;
+      ctx.moveTo(x + bw * 0.5, spireBaseY);
+      ctx.lineTo(x + bw * 0.5, spireBaseY - 26 * pop);
       ctx.stroke();
 
-      if (Math.sin(t * 7 + b.delay) > 0) {
-        ctx.fillStyle = '#ef4444';
+      if (Math.sin(t * 5 + b.delay) > 0.15) {
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
         ctx.beginPath();
-        ctx.arc(x + bw * 0.5, y - ch - 26 * pop, 3, 0, Math.PI * 2);
+        ctx.arc(x + bw * 0.5, spireBaseY - 26 * pop, 2.2, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    // Diagonal sunlit glass reflection sweep
-    ctx.save();
-    ctx.clip();
-    const sheenX = x + ((t * 58 + b.delay * 90) % (bw + 120)) - 60;
-    const sheenGrad = ctx.createLinearGradient(sheenX, y, sheenX + 44, y + 90);
-    sheenGrad.addColorStop(0, 'rgba(255,255,255,0)');
-    sheenGrad.addColorStop(0.5, 'rgba(255,255,255,0.24)');
-    sheenGrad.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = sheenGrad;
-    ctx.beginPath();
-    ctx.moveTo(sheenX, y);
-    ctx.lineTo(sheenX + 34, y);
-    ctx.lineTo(sheenX - 24, groundY);
-    ctx.lineTo(sheenX - 58, groundY);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+    // 4. Vertical Timber Louvers (for modern timber-concrete building)
+    if (b.type === 'timber') {
+      ctx.fillStyle = 'rgba(180, 123, 74, 0.82)';
+      const louverX = x + bw * 0.06;
+      for (let l = 0; l < 4; l++) {
+        ctx.fillRect(louverX + l * 3.5, y + 8, 1.8, Math.max(0, bh - 34));
+      }
+    }
 
-    // Warm sunlit & sky-tinted windows lighting up floor by floor
-    const padX = bw * 0.14;
-    const padTop = b.style === 'angled' ? 32 : 16;
+    // 5. Realistic Sky-Reflecting Windows, Mullions & Balconies
+    const padX = bw * (b.type === 'timber' ? 0.22 : 0.11);
+    const padTop = b.type === 'landmark' ? 34 : 14;
+    const lobbyH = Math.min(26, bh * 0.16);
     const usableW = bw - padX * 2;
-    const usableH = Math.max(0, bh - padTop - 16);
+    const usableH = Math.max(0, bh - padTop - lobbyH - 8);
     const cellW = usableW / b.cols;
     const cellH = usableH / b.rows;
 
     for (let r = 0; r < b.rows; r++) {
+      const rowY = y + padTop + r * cellH;
+      const winDelay = b.delay + 0.30 + (b.rows - r) * 0.032;
+      const winT = clamp01((t - winDelay) / 0.28);
+      if (winT <= 0) continue;
+
       for (let c = 0; c < b.cols; c++) {
-        const winDelay = b.delay + 0.35 + (b.rows - r) * 0.035 + c * 0.02;
-        const winT = clamp01((t - winDelay) / 0.25);
-        if (winT <= 0) continue;
-        const wx = x + padX + c * cellW + cellW * 0.14;
-        const wy = y + padTop + r * cellH + cellH * 0.2;
-        const ww = Math.max(4, cellW * 0.72);
-        const wh = Math.max(4, cellH * 0.56);
-        const shimmer = 0.58 + 0.32 * Math.sin(t * 2.2 + r * 0.9 + c * 1.3);
-        ctx.fillStyle = (r + c) % 3 === 0
-          ? `rgba(254, 240, 138, ${(winT * shimmer).toFixed(2)})`
-          : `rgba(224, 242, 254, ${(winT * shimmer * 0.92).toFixed(2)})`;
+        const wx = x + padX + c * cellW + cellW * 0.12;
+        const wy = rowY + cellH * 0.16;
+        const ww = Math.max(5, cellW * 0.76);
+        const wh = Math.max(5, cellH * 0.62);
+
+        // Recessed window frame
+        ctx.fillStyle = isGlassTower ? 'rgba(15, 35, 56, 0.55)' : 'rgba(51, 65, 85, 0.35)';
+        ctx.fillRect(wx - 1, wy - 1, ww + 2, wh + 2);
+
+        // Realistic glass pane (sky reflection vs warm interior room light)
+        const isWarmRoom = (r * 3 + c * 5 + Math.floor(b.delay * 10)) % 7 === 0;
+        if (isWarmRoom) {
+          const warmGrad = ctx.createLinearGradient(wx, wy, wx, wy + wh);
+          warmGrad.addColorStop(0, `rgba(254, 243, 199, ${(0.88 * winT).toFixed(2)})`);
+          warmGrad.addColorStop(1, `rgba(251, 191, 36, ${(0.55 * winT).toFixed(2)})`);
+          ctx.fillStyle = warmGrad;
+        } else {
+          const glassGrad = ctx.createLinearGradient(wx, wy, wx + ww, wy + wh);
+          glassGrad.addColorStop(0, `rgba(219, 240, 255, ${(0.82 * winT).toFixed(2)})`);
+          glassGrad.addColorStop(0.5, `rgba(125, 179, 212, ${(0.68 * winT).toFixed(2)})`);
+          glassGrad.addColorStop(1, `rgba(43, 86, 118, ${(0.82 * winT).toFixed(2)})`);
+          ctx.fillStyle = glassGrad;
+        }
         ctx.fillRect(wx, wy, ww, wh);
       }
+
+      // Horizontal glass-curtain spandrel mullions on towers
+      if (isGlassTower) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.fillRect(x + 2, rowY + cellH - 1.5, bw - 4, 1.5);
+      }
+
+      // Projecting concrete balconies + glass railing + botanical greenery on residential blocks
+      if (b.balconies && r % 2 === 1 && cellH > 12) {
+        const balY = rowY + cellH * 0.78;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(x + padX - 3, balY, usableW + 6, 2.8);
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.42)';
+        ctx.fillRect(x + padX - 2, balY - 4.5, usableW + 4, 4.5);
+        if (b.green) {
+          ctx.fillStyle = '#2d6a4f';
+          ctx.fillRect(x + padX + 2, balY - 3, usableW * 0.32, 3);
+          ctx.fillStyle = '#40916c';
+          ctx.fillRect(x + padX + usableW * 0.62, balY - 3, usableW * 0.28, 3);
+        }
+      }
+    }
+
+    // 6. Double-Height Illuminated Ground Entrance Lobby
+    if (bh > 52) {
+      const lx = x + bw * 0.18;
+      const lw = bw * 0.64;
+      const ly = groundY - lobbyH;
+      const lobbyGrad = ctx.createLinearGradient(lx, ly, lx, groundY);
+      lobbyGrad.addColorStop(0, 'rgba(30, 58, 82, 0.88)');
+      lobbyGrad.addColorStop(0.55, 'rgba(254, 243, 199, 0.78)');
+      lobbyGrad.addColorStop(1, 'rgba(253, 224, 71, 0.42)');
+      ctx.fillStyle = lobbyGrad;
+      ctx.fillRect(lx, ly, lw, lobbyH);
+
+      // Entrance canopy overhang
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(lx - 4, ly - 2.5, lw + 8, 3);
+
+      // Lobby vertical mullions
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(lx + lw * 0.33, ly); ctx.lineTo(lx + lw * 0.33, groundY);
+      ctx.moveTo(lx + lw * 0.66, ly); ctx.lineTo(lx + lw * 0.66, groundY);
+      ctx.stroke();
+    }
+
+    // 7. Subtle Natural Sunlight Glass Reflection Sweep
+    if (isGlassTower) {
+      ctx.save();
+      ctx.beginPath();
+      if (b.type === 'landmark') {
+        ctx.moveTo(x, groundY);
+        ctx.lineTo(x, y + 26);
+        ctx.lineTo(x + bw * 0.48, y);
+        ctx.lineTo(x + bw, y + 20);
+        ctx.lineTo(x + bw, groundY);
+      } else {
+        ctx.rect(x, y, bw, bh);
+      }
+      ctx.closePath();
+      ctx.clip();
+
+      const sheenX = x + ((t * 42 + b.delay * 85) % (bw + 140)) - 70;
+      const sheenGrad = ctx.createLinearGradient(sheenX, y, sheenX + 46, y + 95);
+      sheenGrad.addColorStop(0, 'rgba(255,255,255,0)');
+      sheenGrad.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+      sheenGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sheenGrad;
+      ctx.beginPath();
+      ctx.moveTo(sheenX, y);
+      ctx.lineTo(sheenX + 36, y);
+      ctx.lineTo(sheenX - 28, groundY);
+      ctx.lineTo(sheenX - 64, groundY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
     }
 
     ctx.restore();
@@ -298,9 +425,8 @@ if (canvas) {
     ctx.save();
     ctx.globalAlpha = Math.min(1, localT * 1.8);
 
-    // Classic construction safety-yellow lattice mast
     ctx.strokeStyle = '#d97706';
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.4;
     const mw = 12;
     ctx.beginPath();
     ctx.moveTo(baseX - mw / 2, groundY);
@@ -318,14 +444,12 @@ if (canvas) {
     }
     ctx.stroke();
 
-    // Operator cab (glass + amber frame)
-    ctx.fillStyle = '#0ea5e9';
+    ctx.fillStyle = '#38bdf8';
     ctx.fillRect(baseX - 9, topY + 6, 18, 13);
     ctx.strokeStyle = '#b45309';
     ctx.lineWidth = 1.6;
     ctx.strokeRect(baseX - 9, topY + 6, 18, 13);
 
-    // Horizontal jib + tie cables
     ctx.strokeStyle = '#f59e0b';
     ctx.lineWidth = 3.2;
     ctx.beginPath();
@@ -333,8 +457,8 @@ if (canvas) {
     ctx.lineTo(baseX + jibLen, topY + 6);
     ctx.stroke();
 
-    ctx.strokeStyle = '#92400e';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.moveTo(baseX, topY - 22 * rise);
     ctx.lineTo(baseX + jibLen * 0.92, topY + 6);
@@ -342,17 +466,15 @@ if (canvas) {
     ctx.lineTo(baseX - counterLen * 0.92, topY + 6);
     ctx.stroke();
 
-    // Concrete counterweight block
     ctx.fillStyle = '#475569';
     ctx.fillRect(baseX - counterLen, topY + 6, 22, 13);
 
-    // Moving trolley + hoisting coral-orange steel girder
     if (localT > 0.55) {
       const workT = t - 2.05;
       const trolleyFrac = 0.58 + 0.24 * Math.sin(workT * 0.85);
       const trolleyX = baseX + jibLen * trolleyFrac;
       const cableLen = 50 + 22 * Math.sin(workT * 1.15);
-      const sway = Math.sin(workT * 2.1) * 0.065;
+      const sway = Math.sin(workT * 2.1) * 0.06;
 
       ctx.fillStyle = '#ea580c';
       ctx.fillRect(trolleyX - 6, topY + 4, 12, 7);
@@ -362,7 +484,7 @@ if (canvas) {
       ctx.rotate(sway);
 
       ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(0, cableLen);
@@ -374,9 +496,9 @@ if (canvas) {
       ctx.arc(0, cableLen + 4, 4, 0, Math.PI);
       ctx.stroke();
 
-      ctx.fillStyle = '#ef4444';
+      ctx.fillStyle = '#475569';
       ctx.fillRect(-20, cableLen + 8, 40, 7);
-      ctx.fillStyle = '#fca5a5';
+      ctx.fillStyle = '#94a3b8';
       ctx.fillRect(-20, cableLen + 8, 40, 2);
       ctx.restore();
     }
@@ -384,8 +506,9 @@ if (canvas) {
     ctx.restore();
   }
 
+  /* Realistic, Anatomically Proportioned Site Professionals & Equipment */
   function drawWorker(x, groundY, t, delay, role) {
-    const localT = clamp01((t - delay) / 0.55);
+    const localT = clamp01((t - delay) / 0.58);
     if (localT <= 0) return;
     const pop = easeOutBack(localT);
 
@@ -394,204 +517,604 @@ if (canvas) {
     ctx.scale(pop, pop);
     ctx.globalAlpha = Math.min(1, localT * 2);
 
-    // Ground shadow
+    const isWalker = role === 'walker';
+    const isSurveyor = role === 'surveyor';
+    const isBlueprint = role === 'blueprint';
+
+    // Natural walking cycle (thigh/knee/foot phase) & gentle breathing/posture motion
+    const phase = t * 5.2;
+    const bob = isWalker ? Math.abs(Math.sin(phase)) * -2.2 : Math.sin(t * 2 + delay) * 0.5;
+    const strideA = isWalker ? Math.sin(phase) : 0;
+    const strideB = isWalker ? -Math.sin(phase) : 0;
+    const torsoLean = isSurveyor ? 0.14 : isWalker ? 0.06 : 0;
+
+    // Ground contact shadow
     ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
     ctx.beginPath();
-    ctx.ellipse(0, 0, 12, 3, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 1, 14, 3.2, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const stride = role === 'walker' ? Math.sin(t * 5.2) * 5.5 : 0;
-    const armSwing = role === 'walker' ? -stride * 0.7 : Math.sin(t * 2.5 + delay) * 2;
+    // Helper to draw articulated leg + work boot
+    const drawLeg = (hipX, stride, isBack) => {
+      const hipY = -24 + bob;
+      const kneeX = hipX + stride * 4.5 + (isWalker ? 1.5 : 0);
+      const kneeY = -12 + bob - Math.max(0, stride) * 1.8;
+      const footX = hipX + stride * 8.5;
+      const footY = -2 - Math.max(0, stride) * 2.2;
 
-    // Work trousers
-    ctx.strokeStyle = '#1e3a5f';
-    ctx.lineWidth = 3.8;
+      // Tapered work trousers
+      ctx.strokeStyle = isBack ? '#1e293b' : '#334155';
+      ctx.lineWidth = 4.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(hipX, hipY);
+      ctx.lineTo(kneeX, kneeY);
+      ctx.lineTo(footX, footY - 1.5);
+      ctx.stroke();
+
+      // Rugged leather work boot + sole
+      ctx.fillStyle = isBack ? '#3f2a1d' : '#5c3d28';
+      ctx.beginPath();
+      ctx.roundRect(footX - 2.6, footY - 2.8, 7.8, 4.2, 1.8);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(footX - 2.6, footY + 0.6, 8, 1.4);
+    };
+
+    // Back leg
+    drawLeg(-2.5, strideB, true);
+    // Front leg
+    drawLeg(2.5, strideA, false);
+
+    // Upper body group (subtle natural lean & breathing)
+    ctx.save();
+    ctx.translate(0, -24 + bob);
+    ctx.rotate(torsoLean);
+
+    // Rolled blueprint tube slung across architect's back
+    if (isBlueprint) {
+      ctx.save();
+      ctx.rotate(-0.42);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.roundRect(-10, -22, 4.2, 19, 1.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#20a8b2';
+      ctx.fillRect(-10, -22, 4.2, 3);
+      ctx.restore();
+    }
+
+    // Back arm (shirt sleeve + natural hand)
+    const backArmAngle = isWalker ? strideA * 0.42 : isBlueprint ? -0.35 : isSurveyor ? -0.55 : 0;
+    ctx.save();
+    ctx.translate(-5.5, -16.5);
+    ctx.rotate(backArmAngle);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 3.4;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(-2, -18);
-    ctx.lineTo(-3 - stride, -1);
-    ctx.moveTo(2, -18);
-    ctx.lineTo(3 + stride, -1);
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-2.5, 9);
+    ctx.lineTo(isBlueprint ? 7 : isSurveyor ? 10 : 1, isBlueprint ? 11 : isSurveyor ? 5 : 15);
     ctx.stroke();
+    ctx.restore();
 
-    // High-visibility colorful safety vests
-    ctx.fillStyle = role === 'surveyor' ? '#f97316' : role === 'walker' ? '#eab308' : '#10b981';
+    // Collared work shirt torso underneath vest
+    ctx.fillStyle = isBlueprint ? '#f1f5f9' : '#e2e8f0';
     ctx.beginPath();
-    ctx.roundRect(-7, -36, 14, 19, 4);
+    ctx.roundRect(-7.5, -19.5, 15, 20.5, 4.5);
     ctx.fill();
-    // Reflective tape stripe
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(-7, -26, 14, 2.5);
 
-    // Arms
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(-6, -33);
-    ctx.lineTo(-11, -22 + armSwing);
-    ctx.moveTo(6, -33);
-    if (role === 'blueprint') {
-      ctx.lineTo(13, -27);
+    // Tailored High-Visibility Safety Vest with V-neck cut & dual reflective bands
+    const vestGrad = ctx.createLinearGradient(-7, -19, 7, 0);
+    if (isSurveyor) {
+      vestGrad.addColorStop(0, '#fb923c');
+      vestGrad.addColorStop(1, '#ea580c');
+    } else if (isWalker) {
+      vestGrad.addColorStop(0, '#facc15');
+      vestGrad.addColorStop(1, '#ca8a04');
     } else {
-      ctx.lineTo(11, -22 - armSwing);
+      vestGrad.addColorStop(0, '#2dd4bf');
+      vestGrad.addColorStop(1, '#0f766e');
     }
-    ctx.stroke();
-
-    // Blueprint sheet
-    if (role === 'blueprint') {
-      ctx.fillStyle = '#eff6ff';
-      ctx.strokeStyle = '#2563eb';
-      ctx.lineWidth = 1.4;
-      ctx.fillRect(10, -33, 13, 10);
-      ctx.strokeRect(10, -33, 13, 10);
-    }
-
-    // Head
-    ctx.fillStyle = '#e5a97c';
+    ctx.fillStyle = vestGrad;
     ctx.beginPath();
-    ctx.arc(0, -42, 5.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Bright safety hard hat
-    ctx.fillStyle = role === 'surveyor' ? '#facc15' : role === 'walker' ? '#f97316' : '#facc15';
-    ctx.beginPath();
-    ctx.arc(0, -44, 6.4, Math.PI, 0);
+    ctx.moveTo(-7.2, -19);
+    ctx.lineTo(-2.6, -19);
+    ctx.lineTo(0, -13.5);
+    ctx.lineTo(2.6, -19);
+    ctx.lineTo(7.2, -19);
+    ctx.lineTo(7.6, 0.5);
+    ctx.lineTo(-7.6, 0.5);
     ctx.closePath();
     ctx.fill();
-    ctx.fillRect(-8, -45, 16, 2);
 
-    // Yellow surveying tripod + glowing emerald/cyan laser
-    if (role === 'surveyor') {
-      const tx = 24;
-      ctx.strokeStyle = '#d97706';
-      ctx.lineWidth = 2;
+    // Crisp silver reflective safety stripes (horizontal + vertical)
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.92)';
+    ctx.fillRect(-7.4, -7.5, 14.8, 2.1);
+    ctx.fillRect(-7.4, -3.5, 14.8, 2.1);
+    ctx.fillRect(-5.2, -18.5, 1.8, 12);
+    ctx.fillRect(3.4, -18.5, 1.8, 12);
+
+    // Belt
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(-7.4, -0.8, 14.8, 2.2);
+
+    // Neck & anatomically shaded head
+    ctx.fillStyle = '#d69e72';
+    ctx.fillRect(-2.1, -22.5, 4.2, 4);
+    ctx.fillStyle = '#e5b085';
+    ctx.beginPath();
+    ctx.ellipse(0.4, -26.5, 4.8, 5.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Natural hair / ear contour
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(-2.6, -27, 2.6, Math.PI * 0.5, Math.PI * 1.6);
+    ctx.fill();
+
+    // Contoured 3D Construction Safety Helmet (Hard Hat) with brim & crown ridge
+    const hatColor = isBlueprint ? '#f8fafc' : isSurveyor ? '#facc15' : '#f8fafc';
+    const hatShade = isBlueprint ? '#cbd5e1' : isSurveyor ? '#ca8a04' : '#cbd5e1';
+    const hatGrad = ctx.createLinearGradient(-5, -35, 5, -28);
+    hatGrad.addColorStop(0, hatColor);
+    hatGrad.addColorStop(1, hatShade);
+    ctx.fillStyle = hatGrad;
+    ctx.beginPath();
+    ctx.arc(0.2, -28.8, 6.2, Math.PI * 1.04, -0.04);
+    ctx.closePath();
+    ctx.fill();
+
+    // Center helmet rib & forward sun visor brim
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, -34.8);
+    ctx.lineTo(1.5, -29.2);
+    ctx.stroke();
+
+    ctx.fillStyle = hatShade;
+    ctx.beginPath();
+    ctx.roundRect(-6.5, -29.6, 15.2, 2.1, 1);
+    ctx.fill();
+
+    // Front articulated arm + role-specific realistic equipment
+    ctx.save();
+    ctx.translate(5.2, -16.5);
+    const frontArmAngle = isWalker ? strideB * 0.35 : Math.sin(t * 2.2 + delay) * 0.05;
+    ctx.rotate(frontArmAngle);
+
+    ctx.strokeStyle = '#f1f5f9';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    if (isBlueprint) {
+      ctx.lineTo(3.5, 7);
+      ctx.lineTo(10.5, 5.5);
+    } else if (isSurveyor) {
+      ctx.lineTo(5.5, 4);
+      ctx.lineTo(12, 1.5);
+    } else {
+      ctx.lineTo(3, 7.5);
+      ctx.lineTo(8.5, 6);
+    }
+    ctx.stroke();
+
+    // Hand
+    ctx.fillStyle = '#e5b085';
+    const hx = isBlueprint ? 11 : isSurveyor ? 12.5 : 9;
+    const hy = isBlueprint ? 5.5 : isSurveyor ? 1.5 : 6;
+    ctx.beginPath();
+    ctx.arc(hx, hy, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Role Equipment 1: Unrolled Architectural Blueprint with Floorplan Grid
+    if (isBlueprint) {
+      ctx.save();
+      ctx.translate(10, 0);
+      ctx.rotate(-0.18);
+      ctx.fillStyle = '#eff6ff';
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(tx, -34); ctx.lineTo(tx - 10, 0);
-      ctx.moveTo(tx, -34); ctx.lineTo(tx, 0);
-      ctx.moveTo(tx, -34); ctx.lineTo(tx + 10, 0);
+      ctx.roundRect(0, -3, 15, 11, 1.2);
+      ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(tx - 6, -40, 12, 7);
-
-      const beamLen = Math.min(145, W * 0.12);
-      const pulse = 0.55 + 0.45 * Math.sin(t * 6);
-      ctx.strokeStyle = `rgba(16, 185, 129, ${pulse.toFixed(2)})`;
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([5, 4]);
+      // Tiny floorplan grid lines inside blueprint
+      ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)';
+      ctx.lineWidth = 0.7;
       ctx.beginPath();
-      ctx.moveTo(tx + 6, -36.5);
-      ctx.lineTo(tx + 6 + beamLen, -36.5);
+      ctx.moveTo(2.5, 0.5); ctx.lineTo(12.5, 0.5);
+      ctx.moveTo(2.5, 3.8); ctx.lineTo(9.5, 3.8);
+      ctx.moveTo(6.5, -1);  ctx.lineTo(6.5, 6.2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Role Equipment 3: Rugged Field Tablet with Glowing Site Map Screen
+    if (isWalker) {
+      ctx.save();
+      ctx.translate(7.5, 1.5);
+      ctx.rotate(-0.32);
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 8.5, 10.5, 1.5);
+      ctx.fill();
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(1.2, 1.4, 6.1, 7.6);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.fillRect(2, 2.5, 4.4, 1.2);
+      ctx.fillRect(2, 4.8, 3.2, 1);
+      ctx.restore();
+    }
+
+    ctx.restore();
+    ctx.restore();
+
+    // Role Equipment 2: Realistic Total Station Optical Theodolite + Heavy-Duty Tripod + Safety Cone
+    if (isSurveyor) {
+      const tx = 27;
+      const headY = -36;
+
+      // Heavy-duty dual-strut yellow & aluminum surveyor tripod legs
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(tx - 2, headY + 2); ctx.lineTo(tx - 12, 0);
+      ctx.moveTo(tx + 2, headY + 2); ctx.lineTo(tx + 12, 0);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(tx, headY + 2); ctx.lineTo(tx, 0);
+      ctx.stroke();
+
+      // Tripod mounting plate & leveling screws
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(tx - 7, headY - 1, 14, 3.5);
+
+      // Total Station body (yellow/graphite survey instrument)
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.roundRect(tx - 5.5, headY - 11, 11, 10, 2);
+      ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(tx - 3.2, headY - 9, 6.4, 5.5);
+
+      // Optical telescope barrel + eyepiece + objective lens
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(tx - 8.5, headY - 7.5, 17.5, 3.2);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(tx + 8.5, headY - 7.5, 1.8, 3.2);
+
+      // Pulsing precision optical survey laser beam + target reticle
+      const beamLen = Math.min(155, W * 0.125);
+      const pulse = 0.5 + 0.5 * Math.sin(t * 6.2);
+      ctx.strokeStyle = `rgba(16, 185, 129, ${(0.35 + pulse * 0.55).toFixed(2)})`;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(tx + 10.5, headY - 5.9);
+      ctx.lineTo(tx + 10.5 + beamLen, headY - 5.9);
       ctx.stroke();
       ctx.setLineDash([]);
 
+      // Laser lock-on target dot with soft ring
       ctx.fillStyle = '#10b981';
       ctx.beginPath();
-      ctx.arc(tx + 6 + beamLen, -36.5, 3.2, 0, Math.PI * 2);
+      ctx.arc(tx + 10.5 + beamLen, headY - 5.9, 2.6, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = `rgba(16, 185, 129, ${(0.25 + pulse * 0.4).toFixed(2)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(tx + 10.5 + beamLen, headY - 5.9, 5 + pulse * 2.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Compact reflective orange safety cone beside the tripod
+      const cx = tx - 19;
+      ctx.fillStyle = '#ea580c';
+      ctx.beginPath();
+      ctx.moveTo(cx, -11);
+      ctx.lineTo(cx - 4.5, -1);
+      ctx.lineTo(cx + 4.5, -1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(cx - 2.3, -6.5, 4.6, 2);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(cx - 5.5, -1.5, 11, 1.8);
     }
 
     ctx.restore();
   }
 
+  /* Sleek Inspire / Matrice-Style Professional Aerial Cinema Drone */
+  function drawProRotor(cx, cy, rx, ry, t, phase) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Feathered high-speed spinning rotor disc blur
+    const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, rx);
+    grad.addColorStop(0, 'rgba(15, 23, 42, 0.22)');
+    grad.addColorStop(0.65, 'rgba(51, 65, 85, 0.14)');
+    grad.addColorStop(0.92, 'rgba(148, 163, 184, 0.25)');
+    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sweeping twin carbon blades
+    const ang = t * 42 + phase;
+    const bx = Math.cos(ang) * rx * 0.94;
+    const by = Math.sin(ang) * ry * 0.82;
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.62)';
+    ctx.lineWidth = 1.7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-bx, -by);
+    ctx.lineTo(bx, by);
+    ctx.stroke();
+
+    // Brushed aluminum spinner cap
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 2.6, 1.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   function drawDrone(t, groundY, px) {
-    const localT = clamp01((t - 2.30) / 0.9);
+    const localT = clamp01((t - 2.05) / 0.95);
     if (localT <= 0) return;
 
     const isMobile = W < 640;
-    const flightT = Math.max(0, t - 2.30);
-    const startX = W * 0.90;
-    const dx = startX - Math.min(W * 0.42, flightT * (W * 0.12)) + Math.sin(flightT * 1.4) * (isMobile ? 16 : 28) + px * 1.4;
-    const dy = H * (isMobile ? 0.35 : 0.30) + Math.sin(flightT * 2.1) * 12;
-    const tilt = -0.10 + Math.cos(flightT * 1.4) * 0.07;
+    const flightT = Math.max(0, t - 2.05);
+
+    // Smooth cinematic cruise from upper-right to graceful mid-sky hover
+    const glide = easeOutCubic(clamp01(flightT / 2.5));
+    const hoverX = Math.sin(flightT * 1.1) * (isMobile ? 16 : 36);
+    const hoverY = Math.sin(flightT * 1.8) * 6 + Math.cos(flightT * 0.9) * 3.5;
+    const dx = W * 0.93 - glide * (W * (isMobile ? 0.37 : 0.35)) + hoverX + px * 1.3;
+    const dy = H * (isMobile ? 0.34 : 0.31) + hoverY;
+
+    // Velocity-matched natural banking angle
+    const vx = -(1 - glide) * 0.13 + Math.cos(flightT * 1.1) * 0.04;
+    const tilt = Math.max(-0.16, Math.min(0.12, vx));
 
     ctx.save();
     ctx.translate(dx, dy);
-    if (isMobile) ctx.scale(0.8, 0.8);
-    ctx.globalAlpha = Math.min(1, localT * 1.8);
+    const scale = isMobile ? 0.84 : 1.08;
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = Math.min(1, localT * 1.75);
 
-    // Colorful volumetric cyan-emerald LiDAR scan cone
-    const scanH = Math.max(95, groundY - dy - 120);
-    const scanW = 58 + Math.sin(t * 4) * 10;
-    const coneGrad = ctx.createLinearGradient(0, 10, 0, scanH);
-    coneGrad.addColorStop(0, 'rgba(6, 182, 212, 0.38)');
-    coneGrad.addColorStop(0.55, 'rgba(16, 185, 129, 0.14)');
-    coneGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
-    ctx.fillStyle = coneGrad;
+    // Live Aerial LiDAR Scanning Beam while flying (emitted from stabilized camera pod)
+    const scanOriginX = -4;
+    const scanOriginY = 17;
+    const scanH = Math.max(100, (groundY - dy - 42) / scale);
+    const sweepOffset = Math.sin(t * 2.4) * 26;
+    const halfSpread = 52 + Math.sin(t * 3.1) * 7;
+
+    const beamGrad = ctx.createLinearGradient(scanOriginX, scanOriginY, scanOriginX + sweepOffset, scanOriginY + scanH);
+    beamGrad.addColorStop(0, 'rgba(32, 168, 178, 0.34)');
+    beamGrad.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
+    beamGrad.addColorStop(1, 'rgba(16, 185, 129, 0.02)');
+    ctx.fillStyle = beamGrad;
     ctx.beginPath();
-    ctx.moveTo(0, 10);
-    ctx.lineTo(-scanW, scanH);
-    ctx.lineTo(scanW, scanH);
+    ctx.moveTo(scanOriginX, scanOriginY);
+    ctx.lineTo(scanOriginX + sweepOffset - halfSpread, scanOriginY + scanH);
+    ctx.lineTo(scanOriginX + sweepOffset + halfSpread, scanOriginY + scanH);
     ctx.closePath();
     ctx.fill();
 
-    const scanLineY = 18 + ((t * 95) % Math.max(40, scanH - 24));
-    const ratio = scanLineY / scanH;
-    ctx.strokeStyle = 'rgba(6, 182, 212, 0.78)';
-    ctx.lineWidth = 1.6;
+    // Subtle crisp beam edges
+    ctx.strokeStyle = 'rgba(32, 168, 178, 0.28)';
+    ctx.lineWidth = 0.9;
     ctx.beginPath();
-    ctx.moveTo(-scanW * ratio, scanLineY);
-    ctx.lineTo(scanW * ratio, scanLineY);
+    ctx.moveTo(scanOriginX, scanOriginY);
+    ctx.lineTo(scanOriginX + sweepOffset - halfSpread, scanOriginY + scanH);
+    ctx.moveTo(scanOriginX, scanOriginY);
+    ctx.lineTo(scanOriginX + sweepOffset + halfSpread, scanOriginY + scanH);
     ctx.stroke();
+
+    // Cascading LiDAR laser scan lines moving down through the beam
+    for (let s = 0; s < 3; s++) {
+      const frac = ((t * 0.72 + s * 0.33) % 1);
+      const sy = scanOriginY + frac * scanH;
+      const sxCenter = scanOriginX + sweepOffset * frac;
+      const sHalfW = halfSpread * frac;
+      const lineAlpha = (1 - frac) * 0.65;
+      ctx.strokeStyle = `rgba(32, 168, 178, ${lineAlpha.toFixed(2)})`;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(sxCenter - sHalfW, sy);
+      ctx.lineTo(sxCenter + sHalfW, sy);
+      ctx.stroke();
+    }
+
+    // Sparkling LiDAR point-cloud scan hits along the bottom scan band
+    for (let d = -2; d <= 2; d++) {
+      const dotX = scanOriginX + sweepOffset + d * (halfSpread * 0.36) + Math.sin(t * 7 + d) * 3;
+      const dotY = scanOriginY + scanH - 6 + Math.cos(t * 5 + d * 1.4) * 5;
+      const dotAlpha = 0.35 + 0.5 * Math.abs(Math.sin(t * 6 + d));
+      ctx.fillStyle = `rgba(16, 185, 129, ${dotAlpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     ctx.rotate(tilt);
 
-    // Arms
-    ctx.strokeStyle = '#1e293b';
+    // 1. Rear gull-wing carbon H-frame booms (perspective depth)
+    ctx.strokeStyle = '#334155';
     ctx.lineWidth = 3.2;
     ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(-34, 0);
-    ctx.lineTo(34, 0);
+    ctx.moveTo(-8, -3);
+    ctx.lineTo(-22, -10);
+    ctx.lineTo(-37, -10);
+    ctx.moveTo(8, -3);
+    ctx.lineTo(22, -10);
+    ctx.lineTo(37, -10);
     ctx.stroke();
 
-    // Skids
+    // Rear motors & spinning rotors
+    [-37, 37].forEach((mx, i) => {
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(mx - 3.6, -15.5, 7.2, 6.5, 2);
+      ctx.fill();
+      drawProRotor(mx, -16.8, 18, 3.6, t, i * 2.1 + 0.5);
+    });
+
+    // 2. Retractable V-angle carbon landing struts under side booms
     ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 1.9;
     ctx.beginPath();
-    ctx.moveTo(-12, 6); ctx.lineTo(-17, 15);
-    ctx.moveTo(12, 6); ctx.lineTo(17, 15);
-    ctx.moveTo(-21, 15); ctx.lineTo(21, 15);
+    ctx.moveTo(-24, -1); ctx.lineTo(-27, 13);
+    ctx.moveTo(24, -1);  ctx.lineTo(27, 13);
     ctx.stroke();
 
-    // Sleek white + royal blue + orange-accent fuselage
-    ctx.fillStyle = '#ffffff';
+    // 3. Faceted stealth-graphite central airframe
+    const frameGrad = ctx.createLinearGradient(0, -10, 0, 7);
+    frameGrad.addColorStop(0, '#475569');
+    frameGrad.addColorStop(0.45, '#1e293b');
+    frameGrad.addColorStop(1, '#0f172a');
+    ctx.fillStyle = frameGrad;
     ctx.beginPath();
-    ctx.roundRect(-16, -6, 32, 12, 6);
+    ctx.moveTo(-23, 0);
+    ctx.lineTo(-14, -8);
+    ctx.lineTo(14, -8);
+    ctx.lineTo(23, 0);
+    ctx.lineTo(15, 6.5);
+    ctx.lineTo(-15, 6.5);
+    ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = '#2563eb';
-    ctx.lineWidth = 1.6;
+
+    // Brushed titanium-silver top canopy plate
+    const capGrad = ctx.createLinearGradient(0, -8, 0, -2);
+    capGrad.addColorStop(0, '#f1f5f9');
+    capGrad.addColorStop(1, '#94a3b8');
+    ctx.fillStyle = capGrad;
+    ctx.beginPath();
+    ctx.moveTo(-12, -7.8);
+    ctx.lineTo(12, -7.8);
+    ctx.lineTo(16, -2.5);
+    ctx.lineTo(-16, -2.5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Crisp teal telemetry accent bar on chassis
+    ctx.fillStyle = '#20a8b2';
+    ctx.fillRect(-9, 0.5, 18, 2);
+
+    // 4. Front swept H-frame carbon booms (wider & closer)
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 3.8;
+    ctx.beginPath();
+    ctx.moveTo(-13, 0);
+    ctx.lineTo(-29, -3);
+    ctx.lineTo(-47, -3);
+    ctx.moveTo(13, 0);
+    ctx.lineTo(29, -3);
+    ctx.lineTo(47, -3);
     ctx.stroke();
 
-    ctx.fillStyle = '#f97316';
-    ctx.fillRect(-7, -2, 14, 4);
-
-    // Camera gimbal
-    ctx.fillStyle = '#06b6d4';
+    // Subtle brushed highlight on front booms
+    ctx.strokeStyle = 'rgba(203, 213, 225, 0.4)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(0, 9, 4.4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // High-speed spinning rotors
-    const rotorW = 14 + Math.sin(t * 48) * 10;
-    ctx.strokeStyle = 'rgba(30, 41, 59, 0.78)';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(-34 - rotorW, -6); ctx.lineTo(-34 + rotorW, -6);
-    ctx.moveTo(34 - rotorW, -6); ctx.lineTo(34 + rotorW, -6);
+    ctx.moveTo(-15, -1.2); ctx.lineTo(-45, -4.2);
+    ctx.moveTo(15, -1.2);  ctx.lineTo(45, -4.2);
     ctx.stroke();
 
-    // Red & green aviation navigation LEDs
-    const ledOn = Math.sin(t * 9) > 0;
-    ctx.fillStyle = ledOn ? '#ef4444' : '#94a3b8';
+    // Front metallic motors, aviation wingtip strobes & high-speed rotors
+    const strobe = 0.5 + 0.5 * Math.sin(t * 8);
+    [-47, 47].forEach((mx, i) => {
+      const mGrad = ctx.createLinearGradient(mx - 4.5, 0, mx + 4.5, 0);
+      mGrad.addColorStop(0, '#0f172a');
+      mGrad.addColorStop(0.5, '#64748b');
+      mGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = mGrad;
+      ctx.beginPath();
+      ctx.roundRect(mx - 4.5, -9.5, 9, 9, 2.2);
+      ctx.fill();
+
+      // Subtle glowing red (left) / green (right) navigation strobe
+      const isLeft = i === 0;
+      const halo = ctx.createRadialGradient(mx, 0.8, 0.5, mx, 0.8, 6.5);
+      halo.addColorStop(0, isLeft ? `rgba(239,68,68,${strobe.toFixed(2)})` : `rgba(34,197,94,${strobe.toFixed(2)})`);
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(mx, 0.8, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isLeft ? '#ef4444' : '#22c55e';
+      ctx.beginPath();
+      ctx.arc(mx, 0.8, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawProRotor(mx, -11.2, 22, 4.4, t, i * 2.5);
+    });
+
+    // 5. Underslung Stabilized Cinema Camera Pod (counter-rotates to stay level)
+    ctx.save();
+    ctx.translate(-3, 8.5);
+    ctx.rotate(-tilt * 0.94);
+
+    // Quick-release gimbal yoke
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(-34, -2, 2.5, 0, Math.PI * 2);
+    ctx.moveTo(-4, -2.5); ctx.lineTo(-4, 2);
+    ctx.moveTo(4, -2.5);  ctx.lineTo(4, 2);
+    ctx.stroke();
+
+    // Compact matte-black cinema camera body
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.roundRect(-7, 1, 14, 10, 3);
+    ctx.fill();
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+
+    // Multi-coated optical lens + subtle sapphire glint
+    const lensGrad = ctx.createRadialGradient(-2.5, 5, 0.5, -1.5, 6, 3.2);
+    lensGrad.addColorStop(0, '#7dd3fc');
+    lensGrad.addColorStop(0.45, '#0369a1');
+    lensGrad.addColorStop(1, '#020617');
+    ctx.fillStyle = lensGrad;
+    ctx.beginPath();
+    ctx.arc(-1.5, 6, 3.1, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = ledOn ? '#22c55e' : '#94a3b8';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
     ctx.beginPath();
-    ctx.arc(34, -2, 2.5, 0, Math.PI * 2);
+    ctx.arc(-2.6, 4.8, 0.9, 0, Math.PI * 2);
     ctx.fill();
 
+    // Tiny blinking REC indicator dot
+    if (Math.sin(t * 4.5) > 0) {
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(4.2, 3.4, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
     ctx.restore();
   }
 
@@ -602,19 +1125,25 @@ if (canvas) {
     ctx.save();
     ctx.translate(x, groundY);
     ctx.scale(pop, pop);
-    ctx.fillStyle = '#78350f';
-    ctx.fillRect(-2.5, -20, 5, 20);
-    ctx.fillStyle = '#16a34a';
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
     ctx.beginPath();
-    ctx.arc(0, -29, 13, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 12, 3, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#22c55e';
+
+    ctx.fillStyle = '#6b4423';
+    ctx.fillRect(-2.5, -20, 5, 20);
+    ctx.fillStyle = '#2d6a4f';
+    ctx.beginPath();
+    ctx.arc(0, -30, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#40916c';
     ctx.beginPath();
     ctx.arc(6, -26, 9.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#4ade80';
+    ctx.fillStyle = '#52b788';
     ctx.beginPath();
-    ctx.arc(-5, -31, 7, 0, Math.PI * 2);
+    ctx.arc(-5, -32, 7.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -627,18 +1156,22 @@ if (canvas) {
     smoothMY += (mouseY - smoothMY) * 0.06;
     const px = smoothMX * -12;
     const groundY = H * 0.87;
+    const isMobile = W < 640;
+    const activeBuildings = isMobile ? mobileBuildings : desktopBuildings;
+    const cloudScale = isMobile ? 0.65 : 1;
+    const workerScale = isMobile ? 0.82 : 1;
 
     ctx.clearRect(0, 0, W, H);
 
-    // Soft warm sunlit sky glow in upper-left corner
-    const sunGrad = ctx.createRadialGradient(W * 0.14, H * 0.14, 10, W * 0.14, H * 0.14, W * 0.36);
-    sunGrad.addColorStop(0, 'rgba(254, 243, 199, 0.45)');
+    // Warm morning sun glow in upper-left sky
+    const sunGrad = ctx.createRadialGradient(W * 0.14, H * 0.14, 10, W * 0.14, H * 0.14, W * 0.38);
+    sunGrad.addColorStop(0, 'rgba(254, 243, 199, 0.52)');
     sunGrad.addColorStop(1, 'rgba(254, 243, 199, 0)');
     ctx.fillStyle = sunGrad;
     ctx.fillRect(0, 0, W, H);
 
     // Subtle architectural grid
-    ctx.strokeStyle = 'rgba(32, 168, 178, 0.055)';
+    ctx.strokeStyle = 'rgba(32, 168, 178, 0.045)';
     ctx.lineWidth = 1;
     const grid = 64;
     ctx.beginPath();
@@ -652,11 +1185,6 @@ if (canvas) {
     }
     ctx.stroke();
 
-    const isMobile = W < 640;
-    const activeBuildings = isMobile ? mobileBuildings : desktopBuildings;
-    const cloudScale = isMobile ? 0.65 : 1;
-    const workerScale = isMobile ? 0.82 : 1;
-
     // Drifting sunlit clouds
     clouds.forEach((c) => {
       const cx = ((c.x + t * c.speed) % 1.22 - 0.12) * W + px * 0.5;
@@ -664,53 +1192,46 @@ if (canvas) {
       drawCloud(cx, cy, c.s * cloudScale, c.alpha);
     });
 
-    // Flying birds gliding & flapping across the sky
+    // Flying birds
     birds.forEach((b) => drawBird(b, t, px));
 
-    // Colorful rising particles
-    particles.forEach((p) => {
-      const py = ((p.y - t * p.speed + 1) % 0.85) * H;
-      const pxx = p.x * W + Math.sin(t * 1.2 + p.phase) * 14;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(pxx, py, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    // Distant hazy city skyline for natural depth
+    drawDistantSkyline(t, groundY, px);
 
-    // Colorful site horizon datum line
+    // Ground horizon line
     const lineT = easeOutCubic(clamp01(t / 0.75));
-    const halfSpan = W * 0.46 * lineT;
+    const halfSpan = W * 0.47 * lineT;
     const hGrad = ctx.createLinearGradient(W / 2 - halfSpan, groundY, W / 2 + halfSpan, groundY);
-    hGrad.addColorStop(0, 'rgba(32,168,178,0)');
-    hGrad.addColorStop(0.2, 'rgba(16,185,129,0.75)');
-    hGrad.addColorStop(0.5, 'rgba(37,99,235,0.85)');
-    hGrad.addColorStop(0.8, 'rgba(245,158,11,0.75)');
-    hGrad.addColorStop(1, 'rgba(32,168,178,0)');
+    hGrad.addColorStop(0, 'rgba(71, 85, 105, 0)');
+    hGrad.addColorStop(0.2, 'rgba(100, 116, 139, 0.45)');
+    hGrad.addColorStop(0.5, 'rgba(32, 168, 178, 0.65)');
+    hGrad.addColorStop(0.8, 'rgba(100, 116, 139, 0.45)');
+    hGrad.addColorStop(1, 'rgba(71, 85, 105, 0)');
     ctx.strokeStyle = hGrad;
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(W / 2 - halfSpan, groundY);
     ctx.lineTo(W / 2 + halfSpan, groundY);
     ctx.stroke();
 
-    // Soft landscaped ground strip below horizon
+    // Soft landscaped foreground strip
     const gGrad = ctx.createLinearGradient(0, groundY, 0, H);
-    gGrad.addColorStop(0, 'rgba(16, 185, 129, 0.10)');
+    gGrad.addColorStop(0, 'rgba(64, 145, 108, 0.09)');
     gGrad.addColorStop(1, 'rgba(37, 99, 235, 0.02)');
     ctx.fillStyle = gGrad;
     ctx.fillRect(0, groundY, W, H - groundY);
 
-    // Buildings popping up one by one
+    // Realistic luxury real-estate buildings popping up one by one
     activeBuildings.forEach((b) => drawBuilding(b, t, groundY, px));
 
-    // Yellow Tower Crane
+    // Construction Tower Crane
     drawTowerCrane(t, groundY, px);
 
-    // Lush green landscaping trees
+    // Lush natural trees
     drawTree(W * (isMobile ? 0.41 : 0.365) + px, groundY, t, 1.82);
     drawTree(W * (isMobile ? 0.60 : 0.635) + px, groundY, t, 1.96);
 
-    // Articulated colorful workers popping up one by one
+    // Articulated site workers
     ctx.save();
     if (isMobile) {
       ctx.translate(0, groundY * (1 - workerScale));
@@ -722,7 +1243,7 @@ if (canvas) {
     drawWorker(walkerX, groundY, t, 2.42, 'walker');
     ctx.restore();
 
-    // Colorful Survey Drone patrolling overhead
+    // Redesigned sleek cinema/survey drone
     drawDrone(t, groundY, px);
 
     if (!isNavigating && !reducedMotion) {
