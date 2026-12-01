@@ -62,14 +62,21 @@ if (canvas) {
   };
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-  // Rich, colorful modern real estate buildings popping up one by one
-  const buildings = [
+  // Rich, colorful modern real estate buildings (desktop vs compact mobile layouts)
+  const desktopBuildings = [
     { nx: 0.06, w: 0.084, h: 0.28, delay: 0.20, style: 'tower',   top: '#e07a5f', bot: '#b84b39', side: '#8f3628', trim: '#ffd6a5', cols: 3, rows: 7 },
     { nx: 0.16, w: 0.095, h: 0.40, delay: 0.46, style: 'stepped', top: '#20a8b2', bot: '#0f6e78', side: '#0b4f57', trim: '#a5f3fc', cols: 4, rows: 10 },
     { nx: 0.27, w: 0.088, h: 0.23, delay: 0.72, style: 'modern',  top: '#f4a261', bot: '#c9742e', side: '#9a531b', trim: '#fef3c7', cols: 3, rows: 5 },
     { nx: 0.65, w: 0.090, h: 0.25, delay: 0.98, style: 'modern',  top: '#10b981', bot: '#047857', side: '#065f46', trim: '#a7f3d0', cols: 3, rows: 6 },
     { nx: 0.75, w: 0.098, h: 0.41, delay: 1.24, style: 'angled',  top: '#2563eb', bot: '#1e3a8a', side: '#172554', trim: '#bfdbfe', cols: 4, rows: 11 },
     { nx: 0.86, w: 0.086, h: 0.30, delay: 1.50, style: 'tower',   top: '#7c3aed', bot: '#4c1d95', side: '#3b0764', trim: '#ddd6fe', cols: 3, rows: 8 }
+  ];
+
+  const mobileBuildings = [
+    { nx: 0.04, w: 0.155, h: 0.24, delay: 0.20, style: 'tower',   top: '#e07a5f', bot: '#b84b39', side: '#8f3628', trim: '#ffd6a5', cols: 2, rows: 6 },
+    { nx: 0.22, w: 0.170, h: 0.34, delay: 0.50, style: 'stepped', top: '#20a8b2', bot: '#0f6e78', side: '#0b4f57', trim: '#a5f3fc', cols: 3, rows: 8 },
+    { nx: 0.62, w: 0.155, h: 0.26, delay: 0.82, style: 'modern',  top: '#10b981', bot: '#047857', side: '#065f46', trim: '#a7f3d0', cols: 2, rows: 6 },
+    { nx: 0.79, w: 0.165, h: 0.36, delay: 1.14, style: 'angled',  top: '#2563eb', bot: '#1e3a8a', side: '#172554', trim: '#bfdbfe', cols: 3, rows: 9 }
   ];
 
   // Layered sunlit clouds drifting across the sky
@@ -153,13 +160,14 @@ if (canvas) {
     const localT = clamp01((t - b.delay) / 0.78);
     if (localT <= 0) return;
 
+    const isMobile = W < 640;
     const pop = easeOutBack(localT);
-    const bw = Math.max(54, W * b.w);
-    const fullH = Math.max(118, H * b.h);
+    const bw = isMobile ? Math.max(38, W * b.w) : Math.max(54, W * b.w);
+    const fullH = Math.max(isMobile ? 96 : 118, H * b.h);
     const bh = fullH * pop;
     const x = W * b.nx + px;
     const y = groundY - bh;
-    const depth = Math.min(20, bw * 0.2);
+    const depth = Math.min(isMobile ? 10 : 20, bw * 0.18);
 
     ctx.save();
     ctx.globalAlpha = Math.min(1, localT * 2.2);
@@ -279,11 +287,12 @@ if (canvas) {
     const localT = clamp01((t - 1.60) / 0.8);
     if (localT <= 0) return;
 
+    const isMobile = W < 640;
     const rise = easeOutCubic(localT);
-    const baseX = W * 0.39 + px * 1.1;
-    const mastH = Math.min(275, H * 0.37) * rise;
+    const baseX = W * (isMobile ? 0.45 : 0.39) + px * 1.1;
+    const mastH = Math.min(isMobile ? 200 : 275, H * (isMobile ? 0.30 : 0.37)) * rise;
     const topY = groundY - mastH;
-    const jibLen = Math.min(185, W * 0.14) * rise;
+    const jibLen = Math.min(isMobile ? 115 : 185, W * (isMobile ? 0.28 : 0.14)) * rise;
     const counterLen = jibLen * 0.38;
 
     ctx.save();
@@ -488,14 +497,16 @@ if (canvas) {
     const localT = clamp01((t - 2.30) / 0.9);
     if (localT <= 0) return;
 
+    const isMobile = W < 640;
     const flightT = Math.max(0, t - 2.30);
-    const startX = W * 0.92;
-    const dx = startX - Math.min(W * 0.42, flightT * (W * 0.12)) + Math.sin(flightT * 1.4) * 28 + px * 1.4;
-    const dy = H * 0.30 + Math.sin(flightT * 2.1) * 14;
+    const startX = W * 0.90;
+    const dx = startX - Math.min(W * 0.42, flightT * (W * 0.12)) + Math.sin(flightT * 1.4) * (isMobile ? 16 : 28) + px * 1.4;
+    const dy = H * (isMobile ? 0.35 : 0.30) + Math.sin(flightT * 2.1) * 12;
     const tilt = -0.10 + Math.cos(flightT * 1.4) * 0.07;
 
     ctx.save();
     ctx.translate(dx, dy);
+    if (isMobile) ctx.scale(0.8, 0.8);
     ctx.globalAlpha = Math.min(1, localT * 1.8);
 
     // Colorful volumetric cyan-emerald LiDAR scan cone
@@ -641,11 +652,16 @@ if (canvas) {
     }
     ctx.stroke();
 
+    const isMobile = W < 640;
+    const activeBuildings = isMobile ? mobileBuildings : desktopBuildings;
+    const cloudScale = isMobile ? 0.65 : 1;
+    const workerScale = isMobile ? 0.82 : 1;
+
     // Drifting sunlit clouds
     clouds.forEach((c) => {
       const cx = ((c.x + t * c.speed) % 1.22 - 0.12) * W + px * 0.5;
-      const cy = c.y * H;
-      drawCloud(cx, cy, c.s, c.alpha);
+      const cy = (isMobile ? c.y + 0.07 : c.y) * H;
+      drawCloud(cx, cy, c.s * cloudScale, c.alpha);
     });
 
     // Flying birds gliding & flapping across the sky
@@ -685,20 +701,26 @@ if (canvas) {
     ctx.fillRect(0, groundY, W, H - groundY);
 
     // Buildings popping up one by one
-    buildings.forEach((b) => drawBuilding(b, t, groundY, px));
+    activeBuildings.forEach((b) => drawBuilding(b, t, groundY, px));
 
     // Yellow Tower Crane
     drawTowerCrane(t, groundY, px);
 
     // Lush green landscaping trees
-    drawTree(W * 0.365 + px, groundY, t, 1.82);
-    drawTree(W * 0.635 + px, groundY, t, 1.96);
+    drawTree(W * (isMobile ? 0.41 : 0.365) + px, groundY, t, 1.82);
+    drawTree(W * (isMobile ? 0.60 : 0.635) + px, groundY, t, 1.96);
 
     // Articulated colorful workers popping up one by one
-    const walkerX = W * 0.57 + Math.min(W * 0.065, Math.max(0, t - 2.45) * 18) + px;
-    drawWorker(W * 0.45 + px, groundY, t, 1.92, 'blueprint');
-    drawWorker(W * 0.51 + px, groundY, t, 2.18, 'surveyor');
+    ctx.save();
+    if (isMobile) {
+      ctx.translate(0, groundY * (1 - workerScale));
+      ctx.scale(1, workerScale);
+    }
+    const walkerX = W * (isMobile ? 0.54 : 0.57) + Math.min(W * 0.06, Math.max(0, t - 2.45) * 16) + px;
+    drawWorker(W * (isMobile ? 0.44 : 0.45) + px, groundY, t, 1.92, 'blueprint');
+    drawWorker(W * (isMobile ? 0.50 : 0.51) + px, groundY, t, 2.18, 'surveyor');
     drawWorker(walkerX, groundY, t, 2.42, 'walker');
+    ctx.restore();
 
     // Colorful Survey Drone patrolling overhead
     drawDrone(t, groundY, px);
